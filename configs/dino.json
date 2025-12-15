@@ -1,0 +1,48 @@
+{
+  "scale_factor": 0.7,
+  "game": {
+    "name": "Chrome Dino Game",
+    "window_title": "Google Chrome",
+    "interface_class": "interface.dino_game_interface.DinoGameInterface",
+    "action_space_size": 3,
+
+    "window_size": [1307, 1160],
+    "frame_skip": 2,
+    "max_episode_steps": 5000
+  },
+  "roi": {
+    "enabled": true,
+    "x_start": 0.05,
+    "y_start": 0.25,
+    "x_end": 0.93,
+    "y_end": 0.6,
+    "description": "ROI 区域：去除顶部 UI 和底部空白，只保留游戏主要区域"
+  },
+  "image_processing": {
+    "mode": "enhanced",
+    "clahe_clip_limit": 2.0,
+    "clahe_tile_size": 8,
+    "use_edges": false,
+    "edge_weight": 0.3,
+    "description": "图像处理模式: 'basic'=基础, 'enhanced'=对比度增强, 'edges'=边缘检测"
+  },
+  "screenshot": {
+    "interval": 10,
+    "enabled_in_debug": true,
+    "description": "每 10 步截图一次，节省存储空间"
+  },
+  "ppo": {
+    "learning_rate": 0.0003,
+    "n_steps": 2048,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "use_sde": false,
+    "policy": "CnnPolicy"
+  }
+}

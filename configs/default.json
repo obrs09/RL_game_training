@@ -1,0 +1,38 @@
+{
+  "game": {
+    "name": "Default Game",
+    "window_title": "Game",
+    "interface_class": "interface.dino_game_interface.DinoGameInterface",
+    "action_space_size": 3,
+    "observation_shape": [84, 84, 1],
+    "frame_skip": 2,
+    "max_episode_steps": 5000
+  },
+  "roi": {
+    "enabled": true,
+    "x_start": 0.0,
+    "y_start": 0.1,
+    "x_end": 1.0,
+    "y_end": 0.95,
+    "description": "ROI 区域 (0-1 的相对坐标)"
+  },
+  "screenshot": {
+    "interval": 10,
+    "enabled_in_debug": true,
+    "description": "截图间隔步数，0表示不截图"
+  },
+  "ppo": {
+    "learning_rate": 0.0003,
+    "n_steps": 2048,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "use_sde": false,
+    "policy": "CnnPolicy"
+  }
+}
